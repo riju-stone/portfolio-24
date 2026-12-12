@@ -48,7 +48,7 @@ function ContactSectionComponent() {
         <a target="_blank" href="mailto:arighna.chakraborty.17@gmail.com">
           <TextDisperseComponent word="Email" />
         </a>
-        <a target="_blank" href="https://drive.google.com/file/d/1gU2tetgoQ1Cx9vyuW-XMQJwdw0PlQvFk/view?usp=sharing">
+        <a target="_blank" href={`${process.env.NEXT_PUBLIC_RESUME_URL}`}>
           <TextDisperseComponent word="Resume" />
         </a>
         <a target="_blank" href="https://www.github.com/riju-stone">
