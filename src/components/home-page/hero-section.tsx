@@ -42,9 +42,9 @@ function HeroSectionComponent() {
             once={true}
           />
         </div>
-        <div className={styles.heroImageWrapper}>
+        {/* <div className={styles.heroImageWrapper}>
           <HeroImageComponent />
-        </div>
+        </div> */}
       </div>
       <div className={`${styles.heroAboutWrapper} ${pp_nekkei.className}`}>
         <TextStaggerComponent

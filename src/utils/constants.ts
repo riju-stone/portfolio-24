@@ -22,13 +22,6 @@ export const PROJECT_DATA = [
     stack: "next/typescript/better-auth/hono/redis/postgresql",
   },
   {
-    _id: "ask",
-    name: "Ask",
-    link: "https://www.github.com/riju-stone/ask",
-    desc: `An elegant launcher app that utilizes both local and remote LLMs to answer queries, perform tasks, and automate workflows right from your desktop. Features a sleek and intuitive UI with support for custom plugins and integrations.`,
-    stack: "electron/vite/typescript/ai-sdk",
-  },
-  {
     _id: "chess",
     name: "Chess",
     link: "https://www.github.com/riju-stone/chess",
@@ -58,9 +51,16 @@ export const EXPERIENCE_METADATA = {
   col4: "link",
 };
 
-export const EXPERIENCE_PHRASE = `"The best performance improvement is the transition from the nonworking state to the working state." — John Ousterhout`;
+export const EXPERIENCE_PHRASE = `"The best performance improvement is the transition from the non-working state to the working state." — John Ousterhout`;
 
 export const EXPERIENCE_DATA = [
+  {
+    _id: "spotlyte",
+    title: "Spotlyte",
+    role: "Full-Stack Engineer",
+    duration: "2022 - Present",
+    link: "https://www.spotlyte.live",
+  },
   {
     _id: "session-ai",
     title: "Session AI",

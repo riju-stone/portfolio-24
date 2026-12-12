@@ -20,12 +20,16 @@
     max-width: 1200px;
 
     .heroTextWrapper {
-      width: 60%;
+      width: 100%;
 
       .heroText {
         color: global.$dark-text-color;
-        font-size: 4.5rem;
+        font-size: clamp(2rem, 1.1rem + 3.8vw, 4.75rem);
         font-weight: 500;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        column-gap: clamp(0.5rem, 1.25vw, 1.25rem);
+        row-gap: 0.1em;
         text-transform: uppercase;
         mix-blend-mode: difference;
         contain: layout style;
@@ -169,11 +173,7 @@
       gap: 1rem;
 
       .heroTextWrapper {
-        width: 90vw;
-
-        .heroText {
-          font-size: 2rem;
-        }
+        width: 100%;
       }
 
       .heroImageWrapper {
@@ -246,11 +246,7 @@
       gap: 1rem;
 
       .heroTextWrapper {
-        width: 90vw;
-
-        .heroText {
-          font-size: 2.25rem;
-        }
+        width: 100%;
       }
 
       .heroImageWrapper {
@@ -323,11 +319,7 @@
       gap: 1rem;
 
       .heroTextWrapper {
-        width: 90vw;
-
-        .heroText {
-          font-size: 2.75rem;
-        }
+        width: 100%;
       }
 
       .heroImageWrapper {
@@ -400,11 +392,7 @@
       gap: 1rem;
 
       .heroTextWrapper {
-        width: 85vw;
-
-        .heroText {
-          font-size: 3.25rem;
-        }
+        width: 100%;
       }
 
       .heroImageWrapper {
@@ -476,11 +464,7 @@
       gap: 2rem;
 
       .heroTextWrapper {
-        width: 50%;
-
-        .heroText {
-          font-size: 3.5rem;
-        }
+        width: 100%;
       }
 
       .heroImageWrapper {
