@@ -48,7 +48,7 @@ function ExpandedDrawerComponent({ metadata, tableData }) {
   const theme = useThemeStore((state) => state.theme);
 
   const initialState = useMemo(() => {
-    let state = {};
+    const state = {};
     tableData.forEach((r) => {
       state[r._id] = {
         expanded: false,
@@ -60,7 +60,7 @@ function ExpandedDrawerComponent({ metadata, tableData }) {
   const [expanded, setExpanded] = useState(initialState);
 
   const handleExpand = (r) => {
-    let newState = { ...expanded };
+    const newState = { ...expanded };
     Object.keys(newState).forEach((key) => {
       if (key === r._id) {
         newState[key].expanded = !newState[key].expanded;
@@ -76,10 +76,7 @@ function ExpandedDrawerComponent({ metadata, tableData }) {
       {tableData.map((r) => {
         return (
           <div key={r._id} className={styles.rowWrapper}>
-            <div
-              className={styles.rowContainer}
-              onClick={() => handleExpand(r)}
-            >
+            <div className={styles.rowContainer} onClick={() => handleExpand(r)}>
               <div className={styles.rowContent}>
                 <div className={`${styles.dataCol1} ${pp_nekkei.className}`}>
                   <ArrowUpRight className={styles.arrowIcon} />
@@ -100,9 +97,7 @@ function ExpandedDrawerComponent({ metadata, tableData }) {
                 initial="collapsed"
                 animate={expanded[r._id].expanded ? "expanded" : "collapsed"}
               >
-                <div
-                  className={`${styles.dataCol2} ${pp_nueue.className} ${styles[theme]}`}
-                >
+                <div className={`${styles.dataCol2} ${pp_nueue.className} ${styles[theme]}`}>
                   {r[metadata.col2].split("/").map((s: string, idx: number) => (
                     <span key={`${idx}-${s}`}>
                       {idx !== 0 && <Dot />}
@@ -110,9 +105,7 @@ function ExpandedDrawerComponent({ metadata, tableData }) {
                     </span>
                   ))}
                 </div>
-                <div className={`${styles.dataCol3} ${inter.className}`}>
-                  {r[metadata.col3] as string}
-                </div>
+                <div className={`${styles.dataCol3} ${inter.className}`}>{r[metadata.col3] as string}</div>
                 <div className={`${styles.projectLink} ${pp_nueue.className}`}>
                   <Link href={r.link} prefetch={false} target="_blank">
                     Details

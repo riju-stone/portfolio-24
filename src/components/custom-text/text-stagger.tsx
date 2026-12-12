@@ -49,7 +49,7 @@ interface TextStaggerComponentProps {
 }
 
 const TextItem = React.memo(
-  ({
+  function TextItem({
     item,
     index,
     style,
@@ -63,7 +63,7 @@ const TextItem = React.memo(
     duration: number;
     delay: number;
     staggerDelay: number;
-  }) => {
+  }) {
     const textStaggerAnim = useMemo(
       () => ({
         hidden: { y: "90%", opacity: 0 },
