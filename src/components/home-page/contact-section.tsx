@@ -16,24 +16,24 @@ const TextDisperseComponent = dynamic(() => import("@/components/custom-text/tex
 function ContactSectionComponent() {
   return (
     <section className={`${styles.contactSectionWrapper} ${pp_nueue.className}`}>
-      <TextStaggerComponent
+      {/* <TextStaggerComponent
         className={`${styles.contactHeading} ${styles.contactName}`}
-        text="(Ar)ighna (Ch)akraborty"
+        text="Arighna Chakraborty"
         style="word"
         once={true}
         duration={0.6}
         delay={0.4}
         staggerDelay={0.1}
-      />
-      <TextStaggerComponent
+      /> */}
+      {/* <TextStaggerComponent
         className={`${styles.contactHeading} ${styles.contactName}`}
-        text="— (St)one"
+        text="— RStone"
         style="word"
         once={true}
         duration={0.7}
         delay={0.4}
         staggerDelay={0.1}
-      />
+      /> */}
       <TextStaggerComponent
         className={`${styles.contactHeading} ${styles.contactStatement}`}
         text="Caught a Spark? Your Move."

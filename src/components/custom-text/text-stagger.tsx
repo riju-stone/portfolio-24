@@ -48,61 +48,55 @@ interface TextStaggerComponentProps {
   staggerDelay?: number;
 }
 
-const TextItem = React.memo(
-  function TextItem({
-    item,
-    index,
-    style,
-    duration,
-    delay,
-    staggerDelay,
-  }: {
-    item: any;
-    index: number;
-    style: "letter" | "word" | "line";
-    duration: number;
-    delay: number;
-    staggerDelay: number;
-  }) {
-    const textStaggerAnim = useMemo(
-      () => ({
-        hidden: { y: "90%", opacity: 0 },
-        show: (i: number) => ({
-          y: "0%",
-          opacity: 1,
-          transition: {
-            duration,
-            delay: delay + i * staggerDelay,
-            ease: [0.83, 0, 0.17, 1],
-          },
-        }),
+const TextItem = React.memo(function TextItem({
+  item,
+  index,
+  style,
+  duration,
+  delay,
+  staggerDelay,
+}: {
+  item: any;
+  index: number;
+  style: "letter" | "word" | "line";
+  duration: number;
+  delay: number;
+  staggerDelay: number;
+}) {
+  const textStaggerAnim = useMemo(
+    () => ({
+      hidden: { y: "90%", opacity: 0 },
+      show: (i: number) => ({
+        y: "0%",
+        opacity: 1,
+        transition: {
+          duration,
+          delay: delay + i * staggerDelay,
+          ease: [0.83, 0, 0.17, 1],
+        },
       }),
-      [duration, delay, staggerDelay]
-    );
+    }),
+    [duration, delay, staggerDelay],
+  );
 
-    return (
-      <div className={styles.textStaggerContainer}>
-        <div className={styles.staggerContent}>
-          <m.div
-            className={styles.staggerItem}
-            variants={textStaggerAnim}
-            custom={index}
-          >
-            {style === "line" ? (
-              item.content.split(" ").map((word: string, wordIndex: number) => (
-                <span key={wordIndex} className={styles.justifiedWord}>
-                  {word}
-                </span>
-              ))
-            ) : (
-              <span>{item.content}</span>
-            )}
-          </m.div>
-        </div>
+  return (
+    <div className={styles.textStaggerContainer}>
+      <div className={styles.staggerContent}>
+        <m.div className={styles.staggerItem} variants={textStaggerAnim} custom={index}>
+          {style === "line" ? (
+            item.content.split(" ").map((word: string, wordIndex: number) => (
+              <span key={wordIndex} className={styles.justifiedWord}>
+                {word}
+              </span>
+            ))
+          ) : (
+            <span>{item.content}</span>
+          )}
+        </m.div>
       </div>
-    );
-  }
-);
+    </div>
+  );
+});
 
 function TextStaggerComponent({
   text,
